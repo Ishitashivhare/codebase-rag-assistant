@@ -15,7 +15,7 @@ def load_embeddings():
         return _embeddings_cache
     
     try:
-        # Use a model specialized for semantic search on code and text
+       
         # multi-qa-MiniLM-L6-cos-v1 is trained on question-answer pairs which works well for code Q&A
         embeddings = HuggingFaceEmbeddings(
             model_name="sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
@@ -31,6 +31,7 @@ def load_embeddings():
     except Exception as e:
         print(f"Error loading primary embeddings model: {e}")
         # Fallback to smaller model if primary fails
+        #all-MiniLM-L6-v2 is good for semantic search,not necessarily qa
         try:
             print("Falling back to all-MiniLM-L6-v2...")
             embeddings = HuggingFaceEmbeddings(
